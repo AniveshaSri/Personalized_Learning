@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dashboard - AI Learning Portal</title>
+<style>
+:root{--bg:#061021;--panel:#0f2433;--accent:#00c8ff;--accent2:#00ffea;--muted:#9fb7c9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg),#041420);color:#e6f7ff;min-height:100vh}
+.container{max-width:1100px;margin:24px auto;padding:16px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.title{font-weight:800;color:var(--accent2)}
+.top-actions{display:flex;gap:10px}
+.card{background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,.03);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.col-4{grid-column:span 4}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+.stat .big{font-size:1.6rem;color:var(--accent2);font-weight:700}
+.progress-wrap{background:#071326;border-radius:10px;padding:8px;margin-top:8px}
+.progress{height:14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .6s}
+.topic{display:inline-block;background:linear-gradient(180deg,rgba(0,200,255,0.04),rgba(0,255,234,0.02));padding:8px 12px;border-radius:10px;color:var(--accent2);margin:6px 6px 0 0}
+.hint{color:var(--muted);font-size:13px}
+@media(max-width:900px){.col-8,.col-4{grid-column:span 12}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand"><div class="logo"></div><div><div class="title">AI Learning Portal</div><div class="hint" id="roleText" style="font-size:13px"></div></div></div>
+    <div class="top-actions">
+      <button onclick="location.href='ai.html'" style="padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.04);background:transparent;color:var(--muted)">AI Path</button>
+      <button onclick="location.href='quiz.html'" style="padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.04);background:transparent;color:var(--muted)">Quiz</button>
+      <button onclick="logout()" style="padding:8px 12px;border-radius:8px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#001219;font-weight:700">Logout</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="col-4 card">
+      <div class="stat"><div class="hint">Welcome</div><div class="big" id="userName">Student</div><div class="hint" id="userEmail"></div></div>
+    </div>
+
+    <div class="col-8 card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="flex:1">
+          <div class="hint">Predicted Performance</div>
+          <div class="progress-wrap"><div id="progressBar" class="progress"></div></div>
+          <div id="progressText" class="hint" style="margin-top:8px">—</div>
+        </div>
+        <div style="width:220px;text-align:right">
+          <div class="hint">Next Topic</div>
+          <div style="margin-top:10px;font-weight:700;color:var(--accent2)" id="nextTopic">—</div>
+          <div style="margin-top:12px"><button onclick="alert('Open next module')" style="padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#001219;font-weight:700">Start Next</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-8 card">
+      <h3 style="color:var(--accent2);margin:0">AI Suggested Path</h3>
+      <div id="aiPath" style="margin-top:12px"></div>
+    </div>
+
+    <div class="col-4 card">
+      <h3 style="color:var(--accent2);margin:0">Quick Links</h3>
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+        <button onclick="location.href='resources.html'" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.04);background:transparent;color:var(--muted)">Resources</button>
+        <button onclick="location.href='admin.html'" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.04);background:transparent;color:var(--muted)">Admin</button>
+      </div>
+    </div>
+
+    <div class="col-12 card">
+      <h3 style="color:var(--accent2);margin:0">Recent Activity</h3>
+      <div id="activity" style="margin-top:12px;color:var(--muted)">No activity yet</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function getUser(){ try{return JSON.parse(localStorage.getItem('user')||'null')}catch(e){return null} }
+const user = getUser();
+if(!user) location.href='login.html';
+document.getElementById('userName').innerText = user.name || user.email || 'Student';
+document.getElementById('userEmail').innerText = user.email || '';
+document.getElementById('roleText').innerText = (user.role||'student').toUpperCase();
+
+function logout(){ localStorage.removeItem('user'); location.href='login.html' }
+
+async function loadDashboard(){
+  try{
+    const res = await fetch('http://127.0.0.1:8000/dashboard');
+    const data = await res.json();
+    const predicted = Math.round((data.progress||0));
+    document.getElementById('progressBar').style.width = predicted + '%';
+    document.getElementById('progressText').innerText = (predicted) + '% predicted score';
+    document.getElementById('nextTopic').innerText = data.next_topic || '—';
+
+    // load AI path
+    const pathRes = await fetch('http://127.0.0.1:8000/ai-path');
+    const path = await pathRes.json();
+    const container = document.getElementById('aiPath'); container.innerHTML='';
+    (path.topics||[]).slice(0,6).forEach(t=>{
+      const d = document.createElement('span'); d.className='topic'; d.innerText = t; container.appendChild(d);
+    });
+  }catch(e){ console.error(e) }
+}
+loadDashboard();
+</script>
+</body>
+</html>

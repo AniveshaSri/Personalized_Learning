@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Resources - AI Learning Portal</title>
+<style>
+:root{--bg:#061021;--panel:#0f2433;--accent:#00c8ff;--accent2:#00ffea;--muted:#9fb7c9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg),#041420);color:#e6f7ff;min-height:100vh}
+.container{max-width:1100px;margin:24px auto;padding:16px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.card{background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,.03);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th,.table td{padding:10px;border-bottom:1px solid rgba(255,255,255,.03);text-align:left}
+.link{color:var(--accent2);text-decoration:none}
+.hint{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#00c8ff,#00ffea)"></div><div><div style="font-weight:800;color:#00ffea">Resources</div><div class="hint">Curated learning links</div></div></div>
+    <div><button onclick="location.href='dashboard.html'" style="padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.04);background:transparent;color:var(--muted)">Back</button></div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--accent2);margin:0">Recommended Resources (sample)</h3>
+    <table class="table">
+      <thead><tr><th>Title</th><th>Source</th><th>Level</th><th>Link</th></tr></thead>
+      <tbody id="resourcesTbody">
+        <tr><td>Introduction to Python</td><td>Coursera</td><td>Beginner</td><td><a class="link" href="https://www.coursera.org" target="_blank">Open</a></td></tr>
+        <tr><td>Data Structures (NPTEL)</td><td>NPTEL</td><td>Intermediate</td><td><a class="link" href="https://nptel.ac.in" target="_blank">Open</a></td></tr>
+        <tr><td>ML Crash Course</td><td>YouTube</td><td>Intermediate</td><td><a class="link" href="https://www.youtube.com" target="_blank">Open</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

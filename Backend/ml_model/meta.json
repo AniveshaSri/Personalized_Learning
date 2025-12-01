@@ -1,0 +1,10 @@
+{
+  "features": [
+    "learning_style_enc",
+    "performance_score",
+    "topic_score"
+  ],
+  "learning_style_classes": [
+    "other"
+  ]
+}

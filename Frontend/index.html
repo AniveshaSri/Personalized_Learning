@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>AI Learning Portal - Home</title>
+<style>
+:root{--bg:#061021;--panel:#0f2433;--accent:#00c8ff;--accent2:#00ffea;--muted:#9fb7c9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg),#041420);color:#e6f7ff;min-height:100vh}
+.container{max-width:1100px;margin:28px auto;padding:20px}
+.header{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 12px 40px rgba(0,200,255,.08)}
+.title{font-weight:800;color:var(--accent2);font-size:20px}
+.cta{display:flex;gap:10px}
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.06);color:var(--muted)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#001219;box-shadow:0 10px 30px rgba(0,200,255,.06)}
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:22px}
+.card{background:var(--panel);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,.03);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.lead{color:var(--muted);margin-top:8px}
+.quick-links ul{padding-left:18px;color:var(--muted);margin:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+a.link{color:var(--accent2);text-decoration:none;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="title">AI Learning Portal</div>
+        <div class="small">Personalized learning roadmaps</div>
+      </div>
+    </div>
+    <div class="cta">
+      <button class="btn ghost" onclick="location.href='login.html'">Login</button>
+      <button class="btn primary" onclick="location.href='signup.html'">Sign Up</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="card">
+      <h1 style="margin:0;color:var(--accent2)">Learn smart — not just hard</h1>
+      <p class="lead">Create a tailored learning path that adapts to your pace, learning style and progress. AI recommends topics, resources and weekly plans.</p>
+      <div style="margin-top:18px">
+        <button class="btn primary" onclick="location.href='dashboard.html'">Open Dashboard</button>
+        <a class="link" href="ai.html" style="margin-left:14px">See AI Path</a>
+      </div>
+    </div>
+
+    <div class="card quick-links">
+      <h3 style="color:var(--accent2);margin:0">Quick Links</h3>
+      <ul>
+        <li style="margin:8px 0"><a class="link" href="quiz.html">Take Diagnostic Quiz</a></li>
+        <li style="margin:8px 0"><a class="link" href="resources.html">Explore Resources</a></li>
+        <li style="margin:8px 0"><a class="link" href="admin.html">Admin Console</a></li>
+      </ul>
+      <div style="margin-top:12px;color:var(--muted)">Tip: Signup to save progress and get personalized plans.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+

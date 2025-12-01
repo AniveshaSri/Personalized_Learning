@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Login - AI Learning Portal</title>
+<style>
+:root{--bg:#061021;--panel:#0f2433;--accent:#00c8ff;--accent2:#00ffea;--muted:#9fb7c9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,var(--bg),#041420);color:#e6f7ff;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.box{width:380px;padding:28px;background:var(--panel);border-radius:12px;border:1px solid rgba(255,255,255,.03);box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:12px}
+.h2{color:var(--accent2);margin:0 0 12px;font-size:20px}
+.input{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.05);background:transparent;color:#e6f7ff;margin-top:10px}
+.btn{width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#001219;font-weight:700;margin-top:16px;cursor:pointer}
+.hint{color:var(--muted);font-size:13px;margin-top:10px;text-align:center}
+.err{color:#ff8b8b;margin-top:10px;text-align:center;display:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <div style="display:flex;align-items:center;gap:12px"><div class="logo"></div><div><div class="h2">Sign in</div><div class="hint">Welcome back — enter your credentials</div></div></div>
+
+  <input id="email" class="input" type="email" placeholder="Email" />
+  <input id="password" class="input" type="password" placeholder="Password" />
+  <div id="err" class="err"></div>
+  <button id="btnLogin" class="btn">Login</button>
+  <div class="hint">No account? <a style="color:var(--accent2)" href="signup.html">Create one</a></div>
+</div>
+
+<script>
+document.getElementById("btnLogin").addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const err = document.getElementById("err"); err.style.display='none'; err.textContent='';
+  if(!email||!password){ err.style.display='block'; err.textContent='Please enter email & password'; return; }
+  try{
+    const res = await fetch("http://127.0.0.1:8000/login", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if(!res.ok){ err.style.display='block'; err.textContent = data.detail || 'Login failed'; return; }
+    localStorage.setItem("user", JSON.stringify(data));
+    if(data.role === "admin") window.location.href="admin.html"; else window.location.href="dashboard.html";
+  }catch(e){
+    err.style.display='block'; err.textContent='Cannot reach backend. Is server running?';
+  }
+});
+</script>
+</body>
+</html>
+

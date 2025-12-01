@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Recommendation</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #000; /* Black */
+            color: #0ff; /* Cyan */
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: #000;
+            border: 2px solid #0ff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            color: #0ff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-size: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            outline: none;
+            border: 1px solid cyan;
+            background-color: #001a1a;
+            color: cyan;
+            font-size: 16px;
+        }
+
+        input:focus, select:focus {
+            box-shadow: 0 0 10px cyan;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background-color: cyan;
+            color: black;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #00b3b3;
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid cyan;
+            border-radius: 10px;
+            background-color: #001212;
+            display: none;
+        }
+
+        .loading {
+            margin-top: 20px;
+            font-size: 18px;
+            color: cyan;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>AI Learning Recommendation</h1>
+
+        <label>Enter Your Topic:</label>
+        <input type="text" id="topic" placeholder="e.g., Machine Learning, Data Structures" />
+
+        <button onclick="getRecommendation()">Get Recommendation</button>
+
+        <div class="loading" id="loading">Processing... please wait</div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        async function getRecommendation() {
+            const topic = document.getElementById("topic").value;
+            const loading = document.getElementById("loading");
+            const result = document.getElementById("result");
+
+            if (!topic.trim()) {
+                alert("Please enter a topic!");
+                return;
+            }
+
+            result.style.display = "none";
+            loading.style.display = "block";
+
+            try {
+                const response = await fetch("http://127.0.0.1:5000/recommend", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ topic: topic })
+                });
+
+                const data = await response.json();
+
+                loading.style.display = "none";
+                result.style.display = "block";
+
+                if (data.error) {
+                    result.innerHTML = `<p style='color: red;'>${data.error}</p>`;
+                } else {
+                    result.innerHTML = `
+                        <h2>Recommended Resource</h2>
+                        <p><strong>Title:</strong> ${data.title}</p>
+                        <p><strong>Author / Instructor:</strong> ${data.author}</p>
+                        <p><strong>Type:</strong> ${data.type}</p>
+                        <p><strong>Rating:</strong> ${data.rating}</p>
+                        <p><strong>Link:</strong> <a href='${data.url}' style='color: cyan;' target='_blank'>Click here</a></p>
+                    `;
+                }
+
+            } catch (err) {
+                loading.style.display = "none";
+                result.style.display = "block";
+                result.innerHTML = `<p style='color: red;'>Server error. Please try again.</p>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+</html>
